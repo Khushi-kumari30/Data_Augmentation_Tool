@@ -134,18 +134,33 @@ def augment_audio(
 
                     elif technique == "time_shifting":
                         shift_ms = float(params.get("shift_ms", 200))
-                        shift_samples = int(
-                            sample_rate * shift_ms / 1000
-                        )
+
+                        if shift_ms < 0:
+                            raise ValueError("Shift duration cannot be negative")
+
+                        shift_samples = int(sample_rate * shift_ms / 1000)
 
                         augmented = np.zeros_like(audio)
 
-                        if shift_samples < audio.shape[0]:
+                        if shift_samples == 0:
+                           augmented = audio.copy()
+                        elif shift_samples < audio.shape[0]:
                             augmented[shift_samples:] = audio[:-shift_samples]
+
 
                     elif technique == "speed_adjustment":
                         speed = float(params.get("speed_factor", 1.2))
-                        augmented = librosa.effects.time_stretch(
+
+                        if speed <= 0:
+                            raise ValueError("Speed factor must be positive")
+
+                        augmented = librosa.effects.time_stretch(audio.T, rate=speed
+                            ).T
+        
+
+                    elif technique == "speed_adjustment":
+                           speed = float(params.get("speed_factor", 1.2))
+                           augmented = librosa.effects.time_stretch(
                             audio.T, rate=speed
                         ).T
 
@@ -201,9 +216,9 @@ def augment_audio(
                             "augmented": augmented_url,
                         })
 
-                except Exception:
+                except Exception as exc:
+                    print(f"Audio augmentation error: {exc}")
                     failed += 1
-
         except Exception:
             failed += 1
 

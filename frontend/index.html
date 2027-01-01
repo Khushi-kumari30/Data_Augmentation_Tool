@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Modal Data Augmentation</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">DA</span>
+      <div>
+        <p class="eyebrow">College mini project</p>
+        <strong>Interactive Multi-Modal Data Augmentation Tool</strong>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Modalities">
+      <a class="nav-link active" href="/tabular">Tabular</a>
+      <span class="nav-link disabled">Image</span>
+      <span class="nav-link disabled">Audio</span>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Choose a modality</p>
+        <h1>Augment a dataset without writing code.</h1>
+        <p class="lede">Upload data, inspect its shape, generate new samples, and download the result. The tabular module is ready. Image and audio stay with the teammates who own those modules.</p>
+      </div>
+    </section>
+
+    <section class="modality-grid">
+      <a class="modality-card live" href="/tabular">
+        <p class="card-kicker">Available</p>
+        <h2>Tabular data</h2>
+        <p>CSV and Excel datasets. Preview statistics, then apply noise, oversampling, SMOTE, categorical sampling, or controlled row variation.</p>
+        <span class="text-link">Open the tabular dashboard</span>
+      </a>
+      <article class="modality-card">
+        <p class="card-kicker">Teammate module</p>
+        <h2>Images</h2>
+        <p>Image augmentation is owned by another part of the team. This dashboard does not replace that work.</p>
+      </article>
+      <article class="modality-card">
+        <p class="card-kicker">Teammate module</p>
+        <h2>Audio</h2>
+        <p>Audio augmentation is owned by another part of the team and will use the same upload API when it is connected.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

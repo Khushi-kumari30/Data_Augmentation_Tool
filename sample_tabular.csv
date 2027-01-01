@@ -1,0 +1,13 @@
+id,age,income,credit_score,plan,approved
+1,25,42000,680,basic,yes
+2,34,68000,720,pro,yes
+3,41,51000,640,basic,no
+4,29,,705,pro,yes
+5,52,95000,760,enterprise,yes
+6,23,31000,610,basic,no
+7,38,74000,735,pro,yes
+8,46,62000,,basic,yes
+9,31,49000,670,basic,no
+10,44,88000,750,pro,yes
+11,27,39000,655,basic,yes
+11,27,39000,655,basic,yes

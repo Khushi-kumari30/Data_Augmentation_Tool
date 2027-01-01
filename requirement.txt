@@ -1,0 +1,12 @@
+ Essential tools and libraries
+ 
+Tool / Library	Purpose	Priority
+Python	Main programming language	Required
+Pandas	CSV/Excel upload, data cleaning, preview, statistics	Required
+NumPy	Random noise, numerical operations, sampling	Required
+Scikit-learn	Preprocessing and data handling	Recommended
+Imbalanced-learn	SMOTE and class imbalance augmentation	Required for SMOTE
+Matplotlib	Data distribution charts	Recommended
+Seaborn	Statistical graphs and correlation heatmaps	Recommended
+Plotly	Interactive charts and visual comparisons	Optional
+OpenPyXL	Excel file reading/writing	Excel support

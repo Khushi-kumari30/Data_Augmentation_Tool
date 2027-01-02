@@ -148,21 +148,15 @@ def augment_audio(
                             augmented[shift_samples:] = audio[:-shift_samples]
 
 
-                    elif technique == "speed_adjustment":
-                        speed = float(params.get("speed_factor", 1.2))
+                        elif technique == "speed_adjustment":
+                         speed = float(params.get("speed_factor", 1.2))
 
-                        if speed <= 0:
+                         if speed <= 0:
                             raise ValueError("Speed factor must be positive")
 
-                        augmented = librosa.effects.time_stretch(audio.T, rate=speed
-                            ).T
-        
-
-                    elif technique == "speed_adjustment":
-                           speed = float(params.get("speed_factor", 1.2))
-                           augmented = librosa.effects.time_stretch(
+                         augmented = librosa.effects.time_stretch(
                             audio.T, rate=speed
-                        ).T
+                         ).T
 
                     elif technique == "normalization":
                         augmented = librosa.util.normalize(

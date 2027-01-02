@@ -3,52 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Multi-Modal Data Augmentation</title>
-  <link rel="stylesheet" href="/assets/styles.css">
+  <title>Dataset Lab</title>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+<div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">DA</span>
-      <div>
-        <p class="eyebrow">College mini project</p>
-        <strong>Interactive Multi-Modal Data Augmentation Tool</strong>
-      </div>
+      <svg viewBox="0 0 24 24" class="logo" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 8c1 4 15 4 16 0v3c-1 4-15 4-16 0zM4 14c1 4 15 4 16 0v4c-1 5-15 5-16 0z"/></svg>
+      <div><strong>Dataset Lab</strong><span>Quality Analysis &amp; Augmentation Platform</span></div>
     </div>
-    <nav class="nav" aria-label="Modalities">
-      <a class="nav-link active" href="/tabular">Tabular</a>
-      <span class="nav-link disabled">Image</span>
-      <span class="nav-link disabled">Audio</span>
-    </nav>
+    <button id="theme" class="btn soft" type="button" aria-label="Switch light or dark theme">☀ / ☾</button>
   </header>
 
-  <main class="page">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Choose a modality</p>
-        <h1>Augment a dataset without writing code.</h1>
-        <p class="lede">Upload data, inspect its shape, generate new samples, and download the result. The tabular module is ready. Image and audio stay with the teammates who own those modules.</p>
+  <section class="hero">
+    <div>
+      <h1>Build Better Datasets.<br><em>Train Smarter Models.</em></h1>
+      <p>Analyze your data, detect issues and enhance it with intelligent augmentation.</p>
+    </div>
+    <svg viewBox="0 0 300 120" class="art" aria-hidden="true">
+      <g class="glass"><rect x="20" y="35" width="55" height="60" rx="8"/><rect x="82" y="22" width="50" height="70" rx="8"/><rect x="225" y="25" width="65" height="68" rx="8"/></g>
+      <g class="ink"><path d="M30 80l14-18 9 10 7-7 8 15z"/><rect x="94" y="58" width="7" height="22"/><rect x="104" y="44" width="7" height="36"/><rect x="114" y="36" width="7" height="44"/></g>
+      <polyline class="line" points="235,72 250,55 265,65 281,42"/>
+      <g class="ink"><ellipse cx="178" cy="28" rx="30" ry="10"/><path d="M148 36c5 14 55 14 60 0v14c-5 14-55 14-60 0zM148 58c5 14 55 14 60 0v14c-5 14-55 14-60 0zM148 80c5 14 55 14 60 0v14c-5 14-55 14-60 0z"/></g>
+    </svg>
+  </section>
+
+  <div class="row top">
+    <section class="card">
+      <h2><i>1</i> Select Dataset Type</h2>
+      <div class="types" role="radiogroup" aria-label="Dataset type">
+        <button type="button" class="type" data-type="image" role="radio"><span>🖼️</span>Image</button>
+        <button type="button" class="type" data-type="audio" role="radio"><span>🎧</span>Audio</button>
+        <button type="button" class="type" data-type="tabular" role="radio"><span>▦</span>Tabular</button>
       </div>
     </section>
-
-    <section class="modality-grid">
-      <a class="modality-card live" href="/tabular">
-        <p class="card-kicker">Available</p>
-        <h2>Tabular data</h2>
-        <p>CSV and Excel datasets. Preview statistics, then apply noise, oversampling, SMOTE, categorical sampling, or controlled row variation.</p>
-        <span class="text-link">Open the tabular dashboard</span>
-      </a>
-      <article class="modality-card">
-        <p class="card-kicker">Teammate module</p>
-        <h2>Images</h2>
-        <p>Image augmentation is owned by another part of the team. This dashboard does not replace that work.</p>
-      </article>
-      <article class="modality-card">
-        <p class="card-kicker">Teammate module</p>
-        <h2>Audio</h2>
-        <p>Audio augmentation is owned by another part of the team and will use the same upload API when it is connected.</p>
-      </article>
+    <section class="card">
+      <h2><i>2</i> Upload Your Dataset</h2>
+      <label id="drop" class="drop">
+        <input id="file" type="file" hidden>
+        <span class="cloud">⬆</span>
+        <b id="dropTitle">Drag &amp; drop your file here</b>
+        <span>or click to browse</span>
+        <small id="supports"></small>
+      </label>
     </section>
-  </main>
+  </div>
+
+  <div id="error" class="error" role="alert" hidden></div>
+
+  <section class="card" id="analysis">
+    <h2><i>3</i> Dataset Analysis <button id="reportBtn" type="button" class="btn soft right" disabled>View Full Report →</button></h2>
+    <div class="grid4">
+      <div class="panel center"><h3>Quality Score</h3><div id="score" class="ring"><b>–</b></div><span id="grade" class="pill">Waiting for data</span></div>
+      <div class="panel"><h3>Dataset Statistics</h3><dl id="stats" class="stats"></dl></div>
+      <div class="panel"><h3>Class Distribution</h3><div class="dist"><div id="donut" class="donut"></div><ul id="legend" class="legend"></ul></div></div>
+      <div class="panel"><h3>Key Insights</h3><ul id="insights" class="insights"><li class="muted">Upload a dataset to see insights.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card dark">
+    <h2><i>4</i> <span>Intelligent Augmentation<small>Enhance your dataset and compare the results.</small></span>
+      <button id="recommend" type="button" class="btn light right" disabled>✦ Recommend settings</button></h2>
+    <div class="aug">
+      <div class="panel">
+        <h3>Your Goals</h3>
+        <div class="goals">
+          <button type="button" class="goal" data-goal="diversity" disabled><span>📈</span>Improve Data Diversity</button>
+          <button type="button" class="goal" data-goal="balance" disabled><span>⚖️</span>Balance Classes</button>
+        </div>
+        <p id="goalNote" class="muted"></p>
+        <form id="settings"></form>
+        <button id="run" type="button" class="btn primary" disabled>Augment dataset</button>
+      </div>
+      <div class="panel">
+        <h3>Preview: Before vs After</h3>
+        <div id="preview" class="preview"><p class="muted">Your samples will appear here.</p></div>
+      </div>
+      <div class="panel center">
+        <h3>Augmentation Progress</h3>
+        <div id="spinner" class="spinner"><b id="progressIcon">–</b></div>
+        <p id="progressText">Not started</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><i>5</i> Compare Results</h2>
+    <div class="compare">
+      <div class="panel"><b>Original Dataset</b><span id="beforeCount">–</span><div id="beforeBars" class="bars"></div></div>
+      <span class="arrow">→</span>
+      <div class="panel good"><b>Augmented Dataset</b><span id="afterCount">–</span><div id="afterBars" class="bars"></div></div>
+      <div class="panel" id="done"><b>Not augmented yet</b><span class="muted">Run step 4 first.</span></div>
+      <div class="downloads">
+        <a id="download" class="btn primary" aria-disabled="true">⬇ Download Improved Dataset</a>
+        <a id="downloadXlsx" class="btn soft" hidden>Download as Excel</a>
+      </div>
+    </div>
+    <ul id="changes" class="changes"></ul>
+  </section>
+</div>
+
+<dialog id="report">
+  <div class="dialog-head"><h2>Full Report</h2><button type="button" class="btn soft" id="closeReport">Close</button></div>
+  <div id="reportBody"></div>
+</dialog>
+
+<script src="assets/app.js"></script>
 </body>
 </html>

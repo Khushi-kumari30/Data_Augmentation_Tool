@@ -8,3 +8,11 @@ imbalanced-learn>=0.12
 openpyxl>=3.1
 xlrd>=2.0.1
 httpx>=0.27
+# image module
+Pillow>=10.0
+ImageHash>=4.3
+albumentations>=2.0,<3
+opencv-python-headless>=4.9
+# audio module
+librosa>=0.10
+soundfile>=0.12

@@ -23,12 +23,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from analyzers import audio as audio_analyzer
-from analyzers import image as image_analyzer
 from analyzers import tabular as tabular_analyzer
-from augmenters import audio as audio_augmenter
-from augmenters import image as image_augmenter
 from augmenters.tabular import apply_augmentation
+from modalities import audio as audio_analyzer
+from modalities import audio as audio_augmenter
+from modalities import image as image_analyzer
+from modalities import image as image_augmenter
 from utils.errors import DatasetError
 from utils.file_handlers import (
     MAX_BYTES,
